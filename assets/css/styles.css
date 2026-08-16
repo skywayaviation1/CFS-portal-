@@ -70,6 +70,11 @@ video {
   max-width: 100%;
 }
 
+/* width/height attributes reserve space, but never dictate the rendered height */
+img {
+  height: auto;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -657,8 +662,22 @@ body.nav-open .drawer {
   max-width: 760px;
 }
 
+.hero .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 12px rgba(7, 21, 35, 0.6);
+}
+
+.hero h1,
+.hero__sub {
+  text-shadow: 0 2px 24px rgba(7, 21, 35, 0.45);
+}
+
 .hero h1 {
   margin-bottom: 0.35em;
+}
+
+.hero__tail {
+  color: var(--sky-400);
 }
 
 .hero__sub {
@@ -826,8 +845,12 @@ body.nav-open .drawer {
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: center;
+  align-items: stretch;
   gap: clamp(2rem, 6vw, 5rem);
+}
+
+.split__body {
+  align-self: center;
 }
 
 .split--reverse .split__media {
@@ -1103,7 +1126,7 @@ body.nav-open .drawer {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
@@ -1113,7 +1136,7 @@ body.nav-open .drawer {
   border: 0;
   border-radius: var(--radius);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   background: var(--navy-700);
   cursor: zoom-in;
 }
@@ -1128,11 +1151,6 @@ body.nav-open .drawer {
 .gallery__item:hover img {
   transform: scale(1.05);
   opacity: 0.92;
-}
-
-.gallery__item--wide {
-  grid-column: span 2;
-  aspect-ratio: 16 / 9;
 }
 
 .lightbox {
@@ -1252,6 +1270,8 @@ body.nav-open .drawer {
 .chart__bars {
   display: grid;
   gap: 0.4rem;
+  /* room for the value label that sits at the end of the longest bar */
+  padding-right: 4.25rem;
 }
 
 .chart__bar {
@@ -1632,19 +1652,12 @@ body.nav-open .drawer {
     gap: 0.6rem;
   }
 
-  .chart__bar span {
-    left: auto;
-    right: 0.5rem;
-    color: var(--white);
+  .chart__bars {
+    padding-right: 3.75rem;
   }
 
-  .chart__bar--drive span {
-    color: var(--ink);
-  }
-
-  .gallery__item--wide {
-    grid-column: span 1;
-    aspect-ratio: 4 / 3;
+  .gallery {
+    grid-template-columns: 1fr;
   }
 
   .site-footer__grid {
