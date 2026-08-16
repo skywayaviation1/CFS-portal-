@@ -1,1076 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Charter Flight Support — Portal Demo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxair Charter — Private Jet Charter in Appleton, Wisconsin</title>
+<meta name="description" content="Private air charter from Appleton, Wisconsin. On-demand charter, jet card membership, and aircraft management aboard a fleet of eight Embraer Phenom 300 light jets.">
+<meta name="theme-color" content="#0b1d2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maxair Charter — Private Jet Charter in Appleton, Wisconsin">
+<meta property="og:description" content="Private air charter from Appleton, Wisconsin. On-demand charter, jet card membership, and aircraft management aboard a fleet of eight Embraer Phenom 300 light jets.">
+<meta property="og:image" content="https://www.maxaircharter.com/assets/img/home-1.jpg">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: {
-        display: ['Fraunces', 'serif'],
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-      },
-      colors: {
-        navy: { DEFAULT: '#0F2A47', deep: '#0A1E33', light: '#1B3D63', 50: '#EEF2F7', 100: '#D9E1EC', 200: '#A8B8CC' },
-        gold: { DEFAULT: '#C9A961', light: '#E5D4A1', dark: '#A38538' },
-        cream: { DEFAULT: '#FAF7F2', warm: '#F2EBD8', deep: '#EBE3D0' },
-        ink: { DEFAULT: '#1F2937', light: '#6B7280', muted: '#9CA3AF' },
-        line: { DEFAULT: '#E5E0D5', soft: '#F0EBE0' },
-      }
-    }
-  }
-}
-</script>
-<style>
-  body { font-family: 'Manrope', system-ui, sans-serif; background: #FAF7F2; color: #1F2937; }
-  .font-display { font-family: 'Fraunces', serif; font-optical-sizing: auto; font-variation-settings: "SOFT" 50, "WONK" 0; }
-  .fade-in { animation: fadeIn 0.25s ease-out; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-  .modal-enter { animation: modalEnter 0.18s ease-out; }
-  @keyframes modalEnter { from { opacity: 0; transform: scale(0.98) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-  .backdrop-enter { animation: backdropEnter 0.15s ease-out; }
-  @keyframes backdropEnter { from { opacity: 0; } to { opacity: 1; } }
-  .spinner { width: 32px; height: 32px; border: 2px solid #E5E0D5; border-top-color: #0F2A47; border-radius: 50%; animation: spin 0.8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .underline-link { background-image: linear-gradient(currentColor, currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 100% 1px; transition: background-size 0.2s; }
-  .underline-link:hover { background-size: 0% 1px; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: #0F2A47; box-shadow: 0 0 0 3px rgba(15, 42, 71, 0.08); }
-  .row-hover:hover { background: #FAF7F2; cursor: pointer; }
-  ::selection { background: #E5D4A1; color: #0A1E33; }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="min-h-screen">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="Maxair Charter — home">
+      <img src="assets/img/maxair-logo-white.png" alt="Maxair Charter" width="750" height="244">
+    </a>
 
-<div id="demo-banner" class="w-full bg-navy text-cream px-4 py-2 text-xs flex items-center justify-between sticky top-0 z-40">
-  <div class="flex items-center gap-3">
-    <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span class="tracking-wide font-medium">DEMO PREVIEW</span></span>
-    <span class="text-navy-200 hidden sm:inline">Mock data only — for client walkthrough</span>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__link" href="experience/index.html">The Experience</a>
+      <a class="nav__link" href="ways-to-fly/index.html">Ways to Fly</a>
+      <div class="nav__item nav__item--has-menu">
+        <a class="nav__link" href="fleet/index.html">The Fleet <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <ul class="nav__menu">
+          <li><a href="fleet/index.html">Fleet overview <span>All eight</span></a></li>
+          <li><a href="fleet/n14aq/index.html">N14AQ <span>Phenom 300</span></a></li>
+          <li><a href="fleet/n479ma/index.html">N479MA <span>Phenom 300</span></a></li>
+          <li><a href="fleet/n419ma/index.html">N419MA <span>Phenom 300</span></a></li>
+          <li><a href="fleet/n929rt/index.html">N929RT <span>Phenom 300</span></a></li>
+          <li><a href="fleet/n716ll/index.html">N716LL <span>Phenom 300</span></a></li>
+          <li><a href="fleet/n732ac/index.html">N732AC <span>Phenom 300</span></a></li>
+          <li><a href="fleet/n862lg/index.html">N862LG <span>Phenom 300</span></a></li>
+          <li><a href="fleet/n330q/index.html">N330Q <span>Phenom 300</span></a></li>
+        </ul>
+      </div>
+      <a class="nav__link" href="careers/index.html">Careers</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--sm" href="contact/index.html">Book now</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        Menu
+      </button>
+    </div>
   </div>
-  <div class="flex items-center gap-4 text-navy-200">
-    <span id="demo-current-user" class="hidden sm:inline"></span>
-    <button data-action="reset-demo" class="underline-link">Reset demo</button>
+</header>
+
+<div class="drawer" id="mobile-nav">
+  <ul class="drawer__list">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="experience/index.html">The Experience</a></li>
+    <li><a href="ways-to-fly/index.html">Ways to Fly</a></li>
+    <li>
+      <button type="button" data-drawer-sub aria-expanded="false" aria-controls="drawer-fleet">
+        The Fleet <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="drawer__sub" id="drawer-fleet">
+        <li><a href="fleet/index.html">Fleet overview</a></li>
+        <li><a href="fleet/n14aq/index.html">N14AQ &middot; Phenom 300</a></li>
+        <li><a href="fleet/n479ma/index.html">N479MA &middot; Phenom 300</a></li>
+        <li><a href="fleet/n419ma/index.html">N419MA &middot; Phenom 300</a></li>
+        <li><a href="fleet/n929rt/index.html">N929RT &middot; Phenom 300</a></li>
+        <li><a href="fleet/n716ll/index.html">N716LL &middot; Phenom 300</a></li>
+        <li><a href="fleet/n732ac/index.html">N732AC &middot; Phenom 300</a></li>
+        <li><a href="fleet/n862lg/index.html">N862LG &middot; Phenom 300</a></li>
+        <li><a href="fleet/n330q/index.html">N330Q &middot; Phenom 300</a></li>
+      </ul>
+    </li>
+    <li><a href="careers/index.html">Careers</a></li>
+  </ul>
+  <div class="drawer__footer">
+    <a class="drawer__phone" href="tel:+18008331544">+1 (800) 833-1544</a>
+    <a class="btn" href="contact/index.html">Book now</a>
   </div>
 </div>
 
-<div id="app"></div>
-<div id="modal-root"></div>
-
-<script>
-// ============ INITIAL DATA ============
-const INITIAL_STATE = {
-  currentView: 'login',
-  currentUser: null,
-  currentTripId: null,
-  modal: null,
-  modalData: null,
-  filters: { status: 'all' },
-  clients: [
-    { id: 'c1', name: 'Jane Smith', company: 'Smith Industries', email: 'jane@smithindustries.com' },
-    { id: 'c2', name: 'Marcus Reed', company: 'RTV Corp', email: 'ops@rtvcorp.com' },
-    { id: 'c3', name: 'Elena Park', company: 'Sky Holdings LLC', email: 'operations@skyholdings.com' },
-    { id: 'c4', name: 'David Chen', company: 'Pinnacle Asset Group', email: 'gm@pinnacleag.com' },
-  ],
-  trips: [
-    {
-      id: 't1042', clientId: 'c1', from: 'LAX', to: 'TEB', date: '2026-05-16', time: '10:30', tz: 'PDT',
-      aircraft: 'Gulfstream G650', tail: 'N123XY', reason: 'Mechanical hold',
-      status: 'quotes-available', createdAt: '2026-05-14', notes: 'Pax of 8, catering arranged, customs cleared.',
-      quotes: [
-        { id: 'q1', operator: 'ACE Air Charter', aircraft: 'G450', tail: 'N456AB', depTime: '12:00', arrTime: '20:45', price: 42500, source: 'manual', state: 'approved', notes: 'Repositioning from VNY, 90min ETA.' },
-        { id: 'q2', operator: 'VistaJet', aircraft: 'Global 6000', tail: 'N789CD', depTime: '13:30', arrTime: '22:30', price: 58900, source: 'manual', state: 'approved', notes: 'Direct, full catering included.' },
-        { id: 'q3', operator: 'Jet Linx', aircraft: 'Citation X', tail: 'N321EF', depTime: '11:00', arrTime: '20:00', price: 35000, source: 'parsed', state: 'approved', notes: 'One fuel stop, BJC.' },
-      ]
-    },
-    {
-      id: 't1041', clientId: 'c2', from: 'MIA', to: 'DCA', date: '2026-05-17', time: '14:00', tz: 'EDT',
-      aircraft: 'Citation X', tail: 'N555AA', reason: 'Crew duty timeout',
-      status: 'sourcing', createdAt: '2026-05-15', notes: 'Pax of 4, no pets, light bags.',
-      quotes: [
-        { id: 'q4', operator: 'Wheels Up', aircraft: 'Phenom 300', tail: 'N999WU', depTime: '15:30', arrTime: '17:45', price: 18500, source: 'parsed', state: 'draft', notes: 'Parsed from email forward.' },
-      ]
-    },
-    {
-      id: 't1040', clientId: 'c3', from: 'JFK', to: 'LAS', date: '2026-05-14', time: '08:00', tz: 'EDT',
-      aircraft: 'Falcon 7X', tail: 'N777FX', reason: 'Customer cancel — operator backed out',
-      status: 'recovered', createdAt: '2026-05-13', notes: 'Recovered same day. Client selected ACE quote.',
-      quotes: [
-        { id: 'q5', operator: 'ACE Air Charter', aircraft: 'Falcon 2000', tail: 'N201AC', depTime: '08:30', arrTime: '11:45', price: 38900, source: 'manual', state: 'approved', selected: true, notes: 'Selected by client.' },
-        { id: 'q6', operator: 'Flexjet', aircraft: 'Challenger 350', tail: 'N350FL', depTime: '09:00', arrTime: '12:15', price: 41200, source: 'manual', state: 'approved', notes: '' },
-        { id: 'q7', operator: 'NetJets', aircraft: 'Citation Latitude', tail: 'N502NJ', depTime: '10:00', arrTime: '13:30', price: 36500, source: 'manual', state: 'approved', notes: 'Repo from EWR.' },
-        { id: 'q8', operator: 'Sentient Jet', aircraft: 'Hawker 800XP', tail: 'N808HJ', depTime: '08:45', arrTime: '12:00', price: 33800, source: 'parsed', state: 'approved', notes: 'Older airframe.' },
-      ]
-    },
-    {
-      id: 't1039', clientId: 'c1', from: 'DAL', to: 'FLL', date: '2026-05-12', time: '16:30', tz: 'CDT',
-      aircraft: 'Phenom 300', tail: 'N234BC', reason: 'Mechanical',
-      status: 'closed', createdAt: '2026-05-12', notes: 'Closed — client took commercial in the end.',
-      quotes: [
-        { id: 'q9', operator: 'Jet Linx', aircraft: 'Phenom 300', tail: 'N321JL', depTime: '17:30', arrTime: '20:30', price: 19500, source: 'manual', state: 'approved', notes: '' },
-        { id: 'q10', operator: 'Skyway Aviation', aircraft: 'Citation CJ3', tail: 'N525CR', depTime: '18:00', arrTime: '21:00', price: 17200, source: 'manual', state: 'approved', notes: '' },
-      ]
-    },
-    {
-      id: 't1038', clientId: 'c4', from: 'SFO', to: 'ASE', date: '2026-05-18', time: '11:00', tz: 'PDT',
-      aircraft: 'Citation Sovereign', tail: 'N448PR', reason: 'Crew duty / weather hold',
-      status: 'quotes-available', createdAt: '2026-05-15', notes: 'Pax of 2, ski gear. ASE arrival cutoff 16:00 local.',
-      quotes: [
-        { id: 'q11', operator: 'ACE Air Charter', aircraft: 'Challenger 300', tail: 'N310AC', depTime: '11:30', arrTime: '14:15', price: 28900, source: 'manual', state: 'approved', notes: 'Cleared for ASE arrival.' },
-        { id: 'q12', operator: 'Sentient Jet', aircraft: 'Citation XLS+', tail: 'N700SJ', depTime: '12:00', arrTime: '14:45', price: 24500, source: 'parsed', state: 'approved', notes: '' },
-      ]
-    },
-  ]
-};
-
-// ============ STATE ============
-let state = loadState() || JSON.parse(JSON.stringify(INITIAL_STATE));
-
-function saveState() {
-  try { localStorage.setItem('cfs-demo-state', JSON.stringify(state)); } catch(e) {}
-}
-function loadState() {
-  try {
-    const s = localStorage.getItem('cfs-demo-state');
-    if (!s) return null;
-    const parsed = JSON.parse(s);
-    // If the data shape changed, prefer fresh initial state
-    if (!parsed.trips || !parsed.clients) return null;
-    return parsed;
-  } catch(e) { return null; }
-}
-function resetDemo() {
-  if (!confirm('Reset all demo data and return to login?')) return;
-  try { localStorage.removeItem('cfs-demo-state'); } catch(e) {}
-  state = JSON.parse(JSON.stringify(INITIAL_STATE));
-  render();
-}
-
-// ============ NAVIGATION ============
-function navigate(view, params = {}) {
-  state.currentView = view;
-  Object.assign(state, params);
-  state.modal = null;
-  state.modalData = null;
-  saveState();
-  render();
-}
-function openModal(modal, data = null) {
-  state.modal = modal;
-  state.modalData = data;
-  render();
-}
-function closeModal() {
-  state.modal = null;
-  state.modalData = null;
-  render();
-}
-
-// ============ HELPERS ============
-const fmt = {
-  money: n => '$' + Number(n).toLocaleString('en-US'),
-  date: iso => { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); },
-  dateShort: iso => { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); },
-  rel: iso => { const d = new Date(iso + 'T12:00:00'); const days = Math.floor((Date.now() - d.getTime()) / 86400000); if (days === 0) return 'today'; if (days === 1) return 'yesterday'; if (days < 7) return days + 'd ago'; return fmt.dateShort(iso); },
-};
-
-const STATUS_META = {
-  'sourcing': { label: 'Sourcing', dot: 'bg-amber-500', pill: 'bg-amber-50 text-amber-900 border-amber-200' },
-  'quotes-available': { label: 'Quotes available', dot: 'bg-navy', pill: 'bg-navy-50 text-navy-deep border-navy-100' },
-  'recovered': { label: 'Recovered', dot: 'bg-emerald-600', pill: 'bg-emerald-50 text-emerald-900 border-emerald-200' },
-  'closed': { label: 'Closed', dot: 'bg-ink-muted', pill: 'bg-cream-deep text-ink-light border-line' },
-};
-
-function statusPill(status, size='sm') {
-  const m = STATUS_META[status] || STATUS_META.closed;
-  const sz = size === 'sm' ? 'text-[10px] px-2 py-0.5' : 'text-xs px-2.5 py-1';
-  return `<span class="inline-flex items-center gap-1.5 ${sz} font-medium border rounded-full ${m.pill}"><span class="w-1.5 h-1.5 rounded-full ${m.dot}"></span>${m.label}</span>`;
-}
-
-function clientById(id) { return state.clients.find(c => c.id === id); }
-function tripById(id) { return state.trips.find(t => t.id === id); }
-function tripsForClient(clientId) { return state.trips.filter(t => t.clientId === clientId); }
-function approvedQuotes(trip) { return trip.quotes.filter(q => q.state === 'approved'); }
-
-function escapeHtml(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-// ============ SCREENS ============
-
-function renderLogin() {
-  return `
-  <div class="min-h-[calc(100vh-36px)] flex items-center justify-center px-6 py-12 bg-gradient-to-br from-cream via-cream-warm/40 to-cream fade-in">
-    <div class="w-full max-w-md">
-      <div class="text-center mb-10">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-navy mb-5">
-          <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-        </div>
-        <h1 class="font-display text-3xl font-medium text-navy-deep tracking-tight">Charter Flight Support</h1>
-        <p class="text-sm text-ink-light mt-2">Client portal · AOG recovery tracking</p>
-      </div>
-
-      <div class="bg-white border border-line rounded-xl p-7 shadow-sm">
-        <h2 class="font-display text-xl font-medium text-navy-deep mb-1">Sign in</h2>
-        <p class="text-xs text-ink-light mb-5">Access your active trips and recovery quotes</p>
-        <div class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-medium text-ink mb-1.5">Email</label>
-            <input type="email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-lg bg-white">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink mb-1.5">Password</label>
-            <input type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm border border-line rounded-lg bg-white">
-          </div>
-          <button class="w-full px-4 py-2.5 bg-navy text-cream rounded-lg text-sm font-medium hover:bg-navy-deep transition" onclick="alert('Demo only — use the demo shortcuts below to explore the portal.')">Sign in</button>
-          <button class="w-full text-xs text-navy hover:text-navy-deep mt-1 underline-link" onclick="alert('Magic link sent. (Demo only.)')">Email me a sign-in link instead</button>
-        </div>
-      </div>
-
-      <div class="mt-7 bg-gold-light/30 border border-gold/30 rounded-xl p-5">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-[10px] tracking-widest font-semibold text-gold-dark uppercase">Demo shortcuts</span>
-          <span class="text-[10px] text-ink-light">— skip auth and explore both sides</span>
-        </div>
-        <div class="grid grid-cols-1 gap-2">
-          <button data-action="demo-login" data-role="client" data-client-id="c1" class="w-full px-4 py-2.5 bg-white border border-line hover:border-navy rounded-lg text-sm text-left transition group">
-            <div class="flex items-center justify-between">
-              <div>
-                <div class="font-medium text-navy-deep">Continue as Jane Smith</div>
-                <div class="text-xs text-ink-light">Client · Smith Industries · 2 active trips</div>
-              </div>
-              <span class="text-navy opacity-0 group-hover:opacity-100 transition">→</span>
-            </div>
-          </button>
-          <button data-action="demo-login" data-role="admin" class="w-full px-4 py-2.5 bg-navy-deep text-cream hover:bg-navy rounded-lg text-sm text-left transition group">
-            <div class="flex items-center justify-between">
-              <div>
-                <div class="font-medium">Continue as BFS Admin</div>
-                <div class="text-xs text-navy-200">Full operations console · all clients</div>
-              </div>
-              <span class="opacity-0 group-hover:opacity-100 transition">→</span>
-            </div>
-          </button>
-        </div>
-      </div>
+<main id="main">
+<section class="hero">
+  <div class="hero__media">
+    <img src="assets/img/home-1.jpg" alt="Maxair Charter Embraer Phenom 300 parked on the ramp with the airstair door open" fetchpriority="high" width="1888" height="1262">
+  </div>
+  <div class="wrap">
+    <div class="hero__inner">
+      <p class="eyebrow">Private air charter &middot; Appleton, Wisconsin</p>
+      <h1>Enjoy the ride.</h1>
+      <p class="hero__sub">Rediscover the wonder of flight.</p>
+      <div class="hero__actions"><a class="btn" href="#programs">Learn how</a><a class="btn btn--ghost" href="contact/index.html">Book now</a></div>
+      <div class="hero__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
     </div>
-  </div>`;
-}
-
-function renderClientNav() {
-  const u = state.currentUser;
-  const c = clientById(u.clientId);
-  return `
-  <header class="bg-white border-b border-line sticky top-9 z-30">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3 cursor-pointer" data-action="navigate" data-view="client-trips">
-        <div class="w-8 h-8 rounded-full bg-navy flex items-center justify-center">
-          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-        </div>
-        <div>
-          <div class="font-display text-base font-medium text-navy-deep tracking-tight leading-none">Charter Flight Support</div>
-          <div class="text-[10px] text-ink-light tracking-wider uppercase mt-0.5">Client portal</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-4">
-        <div class="text-right hidden sm:block">
-          <div class="text-sm font-medium text-navy-deep">${escapeHtml(c.name)}</div>
-          <div class="text-xs text-ink-light">${escapeHtml(c.company)}</div>
-        </div>
-        <div class="w-9 h-9 rounded-full bg-navy-100 text-navy-deep flex items-center justify-center text-sm font-semibold">${c.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
-        <button data-action="signout" class="text-xs text-ink-light hover:text-navy underline-link">Sign out</button>
-      </div>
+  </div>
+</section>
+<section class="stat-strip">
+  <div class="wrap">
+    <div class="stat-strip__grid">
+      <div class="stat"><div class="stat__value">50</div><div class="stat__label">Years of service</div></div>
+      <div class="stat"><div class="stat__value">8</div><div class="stat__label">Phenom 300 jets</div></div>
+      <div class="stat"><div class="stat__value">1,950<small> nm</small></div><div class="stat__label">Nonstop range</div></div>
+      <div class="stat"><div class="stat__value">430<small> ktas</small></div><div class="stat__label">Cruise speed</div></div>
     </div>
-  </header>`;
-}
+  </div>
+</section>
 
-function renderClientTrips() {
-  const u = state.currentUser;
-  const trips = tripsForClient(u.clientId);
-  const active = trips.filter(t => t.status !== 'closed' && t.status !== 'recovered');
-  const past = trips.filter(t => t.status === 'closed' || t.status === 'recovered');
-
-  return renderClientNav() + `
-  <main class="max-w-5xl mx-auto px-6 py-10 fade-in">
-    <div class="mb-8">
-      <p class="text-xs text-ink-light tracking-wider uppercase">Welcome back</p>
-      <h1 class="font-display text-3xl font-medium text-navy-deep mt-1 tracking-tight">${escapeHtml(clientById(u.clientId).name.split(' ')[0])}'s trips</h1>
+<section class="section" id="programs">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Ways to fly</p>
+      <h2>Three ways to put a jet to work.</h2>
+      <p class="lede">Whether you fly a few legs a year or run your own aircraft, there is a Maxair
+        program sized to the way you travel.</p>
     </div>
 
-    <section class="mb-12">
-      <div class="flex items-baseline justify-between mb-4">
-        <h2 class="font-display text-lg font-medium text-navy-deep">Active trips</h2>
-        <span class="text-xs text-ink-light">${active.length} in progress</span>
-      </div>
-      ${active.length === 0 ? `
-        <div class="bg-white border border-line rounded-xl p-12 text-center">
-          <p class="text-sm text-ink-light">No active trips. You'll see recovery sourcing here when an AOG is reported.</p>
-        </div>` : `
-        <div class="space-y-3">${active.map(t => renderClientTripCard(t)).join('')}</div>`}
-    </section>
-
-    ${past.length > 0 ? `
-    <section>
-      <div class="flex items-baseline justify-between mb-4">
-        <h2 class="font-display text-lg font-medium text-navy-deep">Past trips</h2>
-        <span class="text-xs text-ink-light">${past.length}</span>
-      </div>
-      <div class="space-y-2">${past.map(t => renderClientTripCard(t, true)).join('')}</div>
-    </section>` : ''}
-  </main>`;
-}
-
-function renderClientTripCard(t, compact = false) {
-  const approvedCount = approvedQuotes(t).length;
-  return `
-  <div data-action="navigate" data-view="client-trip-detail" data-trip-id="${t.id}" class="bg-white border border-line rounded-xl p-5 hover:border-navy/40 hover:shadow-sm transition cursor-pointer group">
-    <div class="flex items-start justify-between gap-4">
-      <div class="flex-1 min-w-0">
-        <div class="flex items-center gap-3 mb-1">
-          <span class="font-display text-xl font-medium text-navy-deep tracking-tight">${t.from}</span>
-          <span class="text-ink-muted">→</span>
-          <span class="font-display text-xl font-medium text-navy-deep tracking-tight">${t.to}</span>
-          ${statusPill(t.status)}
-        </div>
-        <div class="text-sm text-ink-light flex items-center gap-3 flex-wrap">
-          <span>${fmt.date(t.date)} · ${t.time} ${t.tz}</span>
-          <span class="text-ink-muted">·</span>
-          <span>${escapeHtml(t.aircraft)} <span class="text-ink-muted">${escapeHtml(t.tail)}</span></span>
-        </div>
-        ${!compact ? `<div class="text-xs text-ink-light mt-2"><span class="font-medium text-ink">AOG:</span> ${escapeHtml(t.reason)}</div>` : ''}
-      </div>
-      <div class="text-right shrink-0">
-        ${t.status === 'quotes-available' ? `<div class="text-xs text-navy font-medium mb-1">${approvedCount} ${approvedCount === 1 ? 'option' : 'options'}</div>` : ''}
-        ${t.status === 'recovered' ? `<div class="text-xs text-emerald-700 font-medium mb-1">Selection confirmed</div>` : ''}
-        <div class="text-xs text-navy font-medium group-hover:translate-x-0.5 transition">View →</div>
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <p class="card__num">01</p>
+        <h3>On-Demand Charter</h3>
+        <p>We stand ready with our fleet of light jet and turboprop aircraft to fulfill your mission
+          with unmatched efficiency and comfort. Call to book your flight today!</p>
+        <a class="text-link" href="ways-to-fly/index.html#on-demand">Book a trip <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card reveal reveal--delay-1">
+        <p class="card__num">02</p>
+        <h3>Jet Card Membership</h3>
+        <p>If you fly more than 20 hours a year, a Jet Card membership can be a wonderful fit,
+          combining ease-of-use with maximum flexibility and minimum commitment.</p>
+        <a class="text-link" href="ways-to-fly/index.html#jet-card">See how it works <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="card reveal reveal--delay-2">
+        <p class="card__num">03</p>
+        <h3>Aircraft Management</h3>
+        <p>For total control of your schedule and experience, whole aircraft management is a great
+          option to fly without compromise while realizing efficient cost savings.</p>
+        <a class="text-link" href="ways-to-fly/index.html#management">Manage my aircraft <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section section--sand">
+  <div class="wrap">
+    <div class="split">
+      <figure class="split__media reveal">
+        <img src="assets/img/home-4.jpg" width="1500" height="2000" loading="lazy"
+             alt="Braided river valley in Alaska seen from a Maxair flight deck window">
+      </figure>
+      <div class="split__body reveal reveal--delay-1">
+        <p class="eyebrow">Since 1975</p>
+        <h2>Your schedule is our itinerary.</h2>
+        <p>Maxair has been providing private air charter service to the Fox Cities and surrounding
+          Midwest region for nearly 50 years. Throughout our history, our commitment to provide
+          charter service with the safest aircraft, the best trained crews, and at the most
+          affordable rates has remained unchanged.</p>
+        <p>Now offering multiple flight programs, we&rsquo;re guaranteed to have the most efficient
+          solution to service your needs. With Maxair Share or Aircraft Management, you can own your
+          aircraft asset and enjoy the flexibility and potential tax advantages that entails. If you
+          don&rsquo;t fly enough to justify that kind of commitment, our Maxair Jet Card and
+          On-Demand Charter services can meet your needs on an ad hoc basis.</p>
+        <p><strong>Maxair has you covered.</strong></p>
+        <a class="text-link" href="ways-to-fly/index.html">Explore the programs <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
-  </div>`;
-}
+  </div>
+</section>
 
-function renderClientTripDetail() {
-  const t = tripById(state.currentTripId);
-  if (!t) { navigate('client-trips'); return ''; }
-  const quotes = approvedQuotes(t);
+<section class="section section--dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Safety</p>
+      <h2>Your safety is our #1 priority.</h2>
+    </div>
 
-  return renderClientNav() + `
-  <main class="max-w-5xl mx-auto px-6 py-10 fade-in">
-    <button data-action="navigate" data-view="client-trips" class="text-xs text-ink-light hover:text-navy mb-6 inline-flex items-center gap-1 underline-link">← All trips</button>
+    <div class="split">
+      <div class="split__body reveal">
+        <h3>Safety isn&rsquo;t optional.</h3>
+        <p>Yes. That means your satisfaction is technically our second priority, but we think
+          you&rsquo;ll understand our logic. Whenever you charter an aircraft, what you&rsquo;re
+          really paying for is the operator&rsquo;s safety expertise and judgement. If you can&rsquo;t
+          go safely, you shouldn&rsquo;t go. &ldquo;Get-there-itis&rdquo; is one of the leading causes
+          of aviation accidents, and all good crews know it.</p>
+        <p>Luckily for Maxair customers, safe operations are integral to our culture. We fly the most
+          capable aircraft, maintained to exceeding standards, all operated by experienced crew who
+          know when to go, and when to wait it out. Our crews are trained to fly conservatively and
+          not take unnecessary risks for all operations. The result is an impeccable safety record
+          that we&rsquo;re proud of.</p>
+        <p><strong>For you, that means peace of mind no matter the weather.</strong></p>
+      </div>
+      <figure class="split__media reveal reveal--delay-1">
+        <img src="assets/img/home-2.jpg" width="1500" height="1001" loading="lazy"
+             alt="Technician inspecting the engine of an Embraer Phenom 300">
+      </figure>
+    </div>
 
-    <div class="flex items-start justify-between gap-6 mb-8">
+    <div class="split split--reverse" style="margin-top: clamp(2.5rem, 6vw, 5rem);">
+      <figure class="split__media reveal">
+        <img src="assets/img/home-3.jpg" width="1262" height="1467" loading="lazy"
+             alt="FlightSafety International full-motion simulator used for Maxair crew training">
+      </figure>
+      <div class="split__body reveal reveal--delay-1">
+        <h3>Training is key.</h3>
+        <p>All Maxair crews specialize in one primary aircraft type, but maintain a second type to
+          keep training fresh and complacency out of the picture. This technique yields crews with
+          exceptional fundamental flying skills and rigorous type-specific knowledge from
+          cross-training between common systems and techniques.</p>
+        <a class="text-link" href="fleet/index.html">Meet the fleet <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true"><path d="M9 1l4 4-4 4M13 5H1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head section-head--split reveal">
       <div>
-        <div class="text-xs text-ink-light tracking-wider uppercase mb-1">Trip #${t.id.replace('t','')}</div>
-        <h1 class="font-display text-4xl font-medium text-navy-deep tracking-tight">${t.from} <span class="text-ink-muted font-normal">→</span> ${t.to}</h1>
-        <p class="text-sm text-ink-light mt-2">${fmt.date(t.date)} · ${t.time} ${t.tz} departure</p>
+        <p class="eyebrow">The fleet</p>
+        <h2>Eight Phenom 300s.<br>One standard of service.</h2>
       </div>
-      ${statusPill(t.status, 'lg')}
+      <p class="lede" style="max-width: 34ch;">A single, modern type means consistent cabins,
+        consistent procedures, and crews who know the airplane cold.</p>
     </div>
 
-    <div class="bg-white border border-line rounded-xl p-6 mb-6">
-      <div class="text-xs text-ink-light tracking-wider uppercase mb-3">Original flight</div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div><div class="text-xs text-ink-light mb-1">Aircraft</div><div class="font-display text-base font-medium text-navy-deep">${escapeHtml(t.aircraft)}</div></div>
-        <div><div class="text-xs text-ink-light mb-1">Tail</div><div class="font-display text-base font-medium text-navy-deep">${escapeHtml(t.tail)}</div></div>
-        <div><div class="text-xs text-ink-light mb-1">AOG reason</div><div class="font-display text-base font-medium text-navy-deep">${escapeHtml(t.reason)}</div></div>
+    <figure class="split__media reveal" style="margin: 0;">
+      <img src="assets/img/fleet-hero.jpg" width="2215" height="1478" loading="lazy"
+           alt="Embraer Phenom 300 in flight above a mountain range at sunset">
+      <figcaption>Light jet performance with a cabin built for six to seven passengers.</figcaption>
+    </figure>
+
+    <div style="margin-top: 2rem;" class="reveal">
+      <a class="btn btn--dark" href="fleet/index.html">View all aircraft</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="wrap">
+    <figure class="quote reveal">
+      <div class="quote__portrait">
+        <img src="assets/img/home-5.jpg" width="1500" height="2000" loading="lazy"
+             alt="Maxair customer Ben Johnson holding a king salmon on a fishing trip in Alaska">
       </div>
-    </div>
-
-    ${renderClientTimeline(t)}
-
-    <section class="mt-10">
-      <div class="flex items-baseline justify-between mb-4">
-        <h2 class="font-display text-2xl font-medium text-navy-deep tracking-tight">Sourced recovery options</h2>
-        <span class="text-xs text-ink-light">${quotes.length} ${quotes.length === 1 ? 'option' : 'options'} reviewed by BFS</span>
-      </div>
-      ${quotes.length === 0 ? `
-        <div class="bg-white border border-line rounded-xl p-12 text-center">
-          <div class="w-10 h-10 mx-auto rounded-full bg-cream-warm flex items-center justify-center mb-3">
-            <svg class="w-5 h-5 text-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
-          </div>
-          <p class="text-sm font-medium text-navy-deep mb-1">BFS is sourcing options</p>
-          <p class="text-xs text-ink-light">You'll see vetted recovery quotes here as soon as they're reviewed.</p>
-        </div>` : `
-        <div class="bg-white border border-line rounded-xl overflow-hidden">
-          <table class="w-full text-sm">
-            <thead class="bg-cream-warm/30 border-b border-line">
-              <tr>
-                <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Operator</th>
-                <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Aircraft / Tail</th>
-                <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Departure</th>
-                <th class="text-right px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Price</th>
-                <th class="text-right px-5 py-3"></th>
-              </tr>
-            </thead>
-            <tbody>
-              ${quotes.map(q => `
-                <tr class="border-b border-line-soft last:border-0 ${q.selected ? 'bg-emerald-50/40' : ''}">
-                  <td class="px-5 py-4">
-                    <div class="font-medium text-navy-deep">${escapeHtml(q.operator)}</div>
-                    ${q.selected ? '<div class="text-[10px] text-emerald-700 font-semibold tracking-wider uppercase mt-0.5">Selected</div>' : ''}
-                    ${q.notes ? `<div class="text-xs text-ink-light mt-1">${escapeHtml(q.notes)}</div>` : ''}
-                  </td>
-                  <td class="px-5 py-4">
-                    <div class="text-sm text-ink">${escapeHtml(q.aircraft)}</div>
-                    <div class="text-xs text-ink-light">${escapeHtml(q.tail)}</div>
-                  </td>
-                  <td class="px-5 py-4 text-sm text-ink">${q.depTime}<span class="text-ink-light"> ${t.tz}</span></td>
-                  <td class="px-5 py-4 text-right font-display font-medium text-navy-deep text-lg">${fmt.money(q.price)}</td>
-                  <td class="px-5 py-4 text-right">
-                    ${q.selected ?
-                      '<span class="inline-flex items-center gap-1 text-xs text-emerald-700 font-medium"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Confirmed</span>' :
-                      t.status === 'recovered' || t.status === 'closed' ? '' :
-                      '<button data-action="client-select-quote" data-quote-id="' + q.id + '" class="px-3 py-1.5 text-xs font-medium text-navy border border-navy rounded-md hover:bg-navy hover:text-cream transition">Select</button>'
-                    }
-                  </td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-        <p class="text-xs text-ink-light mt-3">Selecting an option notifies BFS to confirm booking. You'll receive an email confirmation.</p>`}
-    </section>
-
-    ${t.notes ? `
-    <div class="mt-8 bg-cream-warm/40 border border-line rounded-xl p-5">
-      <div class="text-xs text-ink-light tracking-wider uppercase mb-2">Notes from BFS</div>
-      <p class="text-sm text-ink">${escapeHtml(t.notes)}</p>
-    </div>` : ''}
-  </main>`;
-}
-
-function renderClientTimeline(t) {
-  const steps = [
-    { key: 'sourcing', label: 'Sourcing' },
-    { key: 'quotes-available', label: 'Quotes available' },
-    { key: 'recovered', label: 'Recovered' },
-  ];
-  const order = ['sourcing','quotes-available','recovered','closed'];
-  const currentIdx = order.indexOf(t.status);
-
-  return `
-  <div class="bg-white border border-line rounded-xl p-6">
-    <div class="text-xs text-ink-light tracking-wider uppercase mb-4">Status</div>
-    <div class="flex items-center justify-between gap-2">
-      ${steps.map((s, i) => {
-        const idx = order.indexOf(s.key);
-        const done = idx < currentIdx || t.status === 'closed' && i < 2;
-        const current = s.key === t.status;
-        return `
-          <div class="flex items-center ${i === steps.length - 1 ? '' : 'flex-1'}">
-            <div class="flex flex-col items-center">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold ${done ? 'bg-emerald-600 text-white' : current ? 'bg-navy text-cream' : 'bg-cream-deep text-ink-muted'}">
-                ${done ? '✓' : i + 1}
-              </div>
-              <div class="text-[10px] mt-2 tracking-wider uppercase ${current ? 'text-navy font-semibold' : done ? 'text-emerald-700' : 'text-ink-muted'}">${s.label}</div>
-            </div>
-            ${i < steps.length - 1 ? `<div class="flex-1 h-px mx-2 mb-5 ${done ? 'bg-emerald-600' : 'bg-line'}"></div>` : ''}
-          </div>`;
-      }).join('')}
-    </div>
-  </div>`;
-}
-
-// ============ ADMIN ============
-
-function renderAdminNav() {
-  return `
-  <header class="bg-navy-deep sticky top-9 z-30">
-    <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-3 cursor-pointer" data-action="navigate" data-view="admin-trips">
-        <div class="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center">
-          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
-        </div>
-        <div>
-          <div class="font-display text-base font-medium text-cream tracking-tight leading-none">Charter Flight Support</div>
-          <div class="text-[10px] text-gold tracking-wider uppercase mt-0.5">BFS Operations</div>
-        </div>
-      </div>
-      <div class="flex items-center gap-4">
-        <button data-action="open-modal" data-modal="new-trip" class="px-3 py-1.5 bg-gold/90 hover:bg-gold text-navy-deep rounded-md text-xs font-semibold transition">+ New trip</button>
-        <div class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center text-xs font-semibold">BS</div>
-        <button data-action="signout" class="text-xs text-navy-200 hover:text-cream underline-link">Sign out</button>
-      </div>
-    </div>
-  </header>`;
-}
-
-function renderAdminTrips() {
-  let trips = [...state.trips].sort((a,b) => b.id.localeCompare(a.id));
-  if (state.filters.status !== 'all') trips = trips.filter(t => t.status === state.filters.status);
-
-  const counts = {
-    all: state.trips.length,
-    sourcing: state.trips.filter(t => t.status === 'sourcing').length,
-    'quotes-available': state.trips.filter(t => t.status === 'quotes-available').length,
-    recovered: state.trips.filter(t => t.status === 'recovered').length,
-    closed: state.trips.filter(t => t.status === 'closed').length,
-  };
-
-  return renderAdminNav() + `
-  <main class="max-w-7xl mx-auto px-6 py-8 fade-in">
-    <div class="mb-6">
-      <h1 class="font-display text-2xl font-medium text-navy-deep tracking-tight">All trips</h1>
-      <p class="text-sm text-ink-light mt-1">${state.trips.length} trips across ${state.clients.length} clients</p>
-    </div>
-
-    <div class="flex items-center gap-2 mb-5 flex-wrap">
-      ${['all','sourcing','quotes-available','recovered','closed'].map(s => {
-        const active = state.filters.status === s;
-        const label = s === 'all' ? 'All' : STATUS_META[s].label;
-        return `<button data-action="filter-status" data-status="${s}" class="px-3 py-1.5 text-xs rounded-full border transition ${active ? 'bg-navy text-cream border-navy' : 'bg-white text-ink border-line hover:border-navy/40'}">${label} <span class="opacity-60">${counts[s]}</span></button>`;
-      }).join('')}
-    </div>
-
-    <div class="bg-white border border-line rounded-xl overflow-hidden">
-      <table class="w-full text-sm">
-        <thead class="bg-cream-warm/30 border-b border-line">
-          <tr>
-            <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Trip</th>
-            <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Client</th>
-            <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Route</th>
-            <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Date</th>
-            <th class="text-left px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Status</th>
-            <th class="text-right px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Quotes</th>
-            <th class="text-right px-5 py-3 text-[10px] font-semibold tracking-wider text-ink-light uppercase">Updated</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${trips.length === 0 ? `<tr><td colspan="7" class="px-5 py-12 text-center text-sm text-ink-light">No trips match this filter.</td></tr>` :
-          trips.map(t => {
-            const c = clientById(t.clientId);
-            const approved = approvedQuotes(t).length;
-            const drafts = t.quotes.filter(q => q.state === 'draft').length;
-            return `
-            <tr class="border-b border-line-soft last:border-0 row-hover" data-action="navigate" data-view="admin-trip-detail" data-trip-id="${t.id}">
-              <td class="px-5 py-3.5"><span class="font-mono text-xs font-semibold text-navy-deep">#${t.id.replace('t','')}</span></td>
-              <td class="px-5 py-3.5"><div class="font-medium text-navy-deep">${escapeHtml(c.name)}</div><div class="text-xs text-ink-light">${escapeHtml(c.company)}</div></td>
-              <td class="px-5 py-3.5"><span class="font-display font-medium text-navy-deep">${t.from} → ${t.to}</span><div class="text-xs text-ink-light">${escapeHtml(t.aircraft)} ${escapeHtml(t.tail)}</div></td>
-              <td class="px-5 py-3.5 text-sm text-ink">${fmt.dateShort(t.date)}<div class="text-xs text-ink-light">${t.time} ${t.tz}</div></td>
-              <td class="px-5 py-3.5">${statusPill(t.status)}</td>
-              <td class="px-5 py-3.5 text-right">
-                <span class="font-mono text-sm text-navy-deep">${approved}</span>
-                ${drafts > 0 ? `<span class="ml-1 text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">+${drafts} draft</span>` : ''}
-              </td>
-              <td class="px-5 py-3.5 text-right text-xs text-ink-light">${fmt.rel(t.createdAt)}</td>
-            </tr>`;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>
-  </main>`;
-}
-
-function renderAdminTripDetail() {
-  const t = tripById(state.currentTripId);
-  if (!t) { navigate('admin-trips'); return ''; }
-  const c = clientById(t.clientId);
-
-  return renderAdminNav() + `
-  <main class="max-w-7xl mx-auto px-6 py-8 fade-in">
-    <button data-action="navigate" data-view="admin-trips" class="text-xs text-ink-light hover:text-navy mb-5 inline-flex items-center gap-1 underline-link">← All trips</button>
-
-    <div class="flex items-start justify-between gap-6 mb-6">
       <div>
-        <div class="text-xs text-ink-light tracking-wider uppercase mb-1">Trip #${t.id.replace('t','')}</div>
-        <h1 class="font-display text-3xl font-medium text-navy-deep tracking-tight">${t.from} <span class="text-ink-muted font-normal">→</span> ${t.to}</h1>
-        <p class="text-sm text-ink-light mt-1.5">${escapeHtml(c.name)} · ${escapeHtml(c.company)} · ${fmt.date(t.date)} ${t.time} ${t.tz}</p>
+        <blockquote>&ldquo;Maxair has handled some pretty tricky trips for us. Whether it&rsquo;s
+          been flying the family to our walleye spot up north, or going all the way to Alaska to fish
+          for king salmon. Maxair gets us there with ease.&rdquo;</blockquote>
+        <figcaption>Ben Johnson &middot; Flying since 2018</figcaption>
       </div>
-      <select data-action="change-status" class="px-3 py-2 text-sm border border-line rounded-lg bg-white font-medium text-navy-deep">
-        <option value="sourcing" ${t.status==='sourcing'?'selected':''}>Sourcing</option>
-        <option value="quotes-available" ${t.status==='quotes-available'?'selected':''}>Quotes available</option>
-        <option value="recovered" ${t.status==='recovered'?'selected':''}>Recovered</option>
-        <option value="closed" ${t.status==='closed'?'selected':''}>Closed</option>
-      </select>
+    </figure>
+  </div>
+</section>
+
+</main>
+<section class="cta-band">
+  <div class="wrap cta-band__inner">
+    <h2>Give us a call,<br>we&rsquo;d love to chat!</h2>
+    <a class="cta-band__phone" href="tel:+18008331544">+1 (800) 833-1544</a>
+    <div class="cta-band__meta">
+      <span>Local: <a href="tel:+19207383020">(920) 738-3020</a></span>
+      <span>Email: <a href="mailto:operations@maxaircharter.com">operations@maxaircharter.com</a></span>
+      <span>N251 Ares Drive, Appleton, WI 54914</span>
     </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
-      <div class="lg:col-span-2 bg-white border border-line rounded-xl p-5">
-        <div class="text-[10px] text-ink-light tracking-wider uppercase mb-3">Original flight</div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div><div class="text-xs text-ink-light mb-0.5">Aircraft</div><div class="text-sm font-medium text-navy-deep">${escapeHtml(t.aircraft)}</div></div>
-          <div><div class="text-xs text-ink-light mb-0.5">Tail</div><div class="text-sm font-medium text-navy-deep font-mono">${escapeHtml(t.tail)}</div></div>
-          <div><div class="text-xs text-ink-light mb-0.5">Date / time</div><div class="text-sm font-medium text-navy-deep">${fmt.dateShort(t.date)} ${t.time}</div></div>
-          <div><div class="text-xs text-ink-light mb-0.5">AOG reason</div><div class="text-sm font-medium text-navy-deep">${escapeHtml(t.reason)}</div></div>
-        </div>
-        ${t.notes ? `<div class="mt-4 pt-4 border-t border-line-soft text-xs text-ink"><span class="text-ink-light">Notes: </span>${escapeHtml(t.notes)}</div>` : ''}
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <img src="assets/img/maxair-logo-white.png" alt="Maxair Charter" width="750" height="244">
+        <p>Private air charter for the Fox Cities and the greater Midwest &mdash; on-demand charter,
+          jet card membership, and aircraft management.</p>
       </div>
-      <div class="bg-cream-warm/30 border border-line rounded-xl p-5">
-        <div class="text-[10px] text-ink-light tracking-wider uppercase mb-3">Client contact</div>
-        <div class="text-sm font-medium text-navy-deep">${escapeHtml(c.name)}</div>
-        <div class="text-xs text-ink-light mt-0.5">${escapeHtml(c.company)}</div>
-        <a href="mailto:${escapeHtml(c.email)}" class="text-xs text-navy hover:text-navy-deep mt-2 inline-block underline-link">${escapeHtml(c.email)}</a>
-      </div>
-    </div>
 
-    <section>
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="font-display text-xl font-medium text-navy-deep tracking-tight">Recovery quotes <span class="text-ink-light font-sans text-sm font-normal">(${t.quotes.length})</span></h2>
-        <div class="flex items-center gap-2">
-          <button data-action="open-modal" data-modal="manual-quote" data-trip-id="${t.id}" class="px-3 py-2 text-xs font-medium text-navy border border-navy rounded-lg hover:bg-navy hover:text-cream transition">+ Add manually</button>
-          <button data-action="open-modal" data-modal="upload-quote" data-trip-id="${t.id}" class="px-3 py-2 text-xs font-medium text-cream bg-navy rounded-lg hover:bg-navy-deep transition inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 4v12m0-12l-4 4m4-4l4 4M4 20h16"/></svg>
-            Upload quote file
-          </button>
-        </div>
-      </div>
-      ${t.quotes.length === 0 ? `
-        <div class="bg-white border border-dashed border-line rounded-xl p-12 text-center">
-          <p class="text-sm text-ink-light">No quotes yet. Add manually or upload a quote file to parse with AI.</p>
-        </div>` : `
-        <div class="space-y-2">${t.quotes.map(q => renderAdminQuoteRow(t, q)).join('')}</div>`}
-    </section>
-  </main>`;
-}
-
-function renderAdminQuoteRow(t, q) {
-  const isDraft = q.state === 'draft';
-  return `
-  <div class="bg-white border ${isDraft ? 'border-amber-200 bg-amber-50/30' : 'border-line'} rounded-xl p-4 flex items-center gap-4">
-    <div class="flex-1 grid grid-cols-2 lg:grid-cols-5 gap-4 min-w-0">
-      <div class="min-w-0">
-        <div class="font-medium text-navy-deep truncate">${escapeHtml(q.operator)}</div>
-        <div class="text-[10px] text-ink-light tracking-wider uppercase mt-0.5 flex items-center gap-1.5">
-          ${q.source === 'parsed' ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>AI parsed' : 'Manual'}
-        </div>
-      </div>
-      <div><div class="text-xs text-ink-light">Aircraft</div><div class="text-sm text-ink">${escapeHtml(q.aircraft)}<span class="text-ink-muted ml-2 font-mono text-xs">${escapeHtml(q.tail)}</span></div></div>
-      <div><div class="text-xs text-ink-light">Departure</div><div class="text-sm text-ink">${q.depTime} ${t.tz}</div></div>
-      <div><div class="text-xs text-ink-light">Price</div><div class="font-display font-medium text-navy-deep">${fmt.money(q.price)}</div></div>
-      <div class="flex items-center justify-end gap-2">
-        ${isDraft ? `
-          <button data-action="open-modal" data-modal="review-parsed" data-quote-id="${q.id}" data-trip-id="${t.id}" class="px-3 py-1.5 text-xs font-medium bg-amber-500 text-white rounded-md hover:bg-amber-600 transition">Review draft</button>
-        ` : `
-          ${q.selected ? '<span class="text-[10px] font-semibold text-emerald-700 tracking-wider uppercase">Client choice</span>' : ''}
-          <button data-action="delete-quote" data-quote-id="${q.id}" data-trip-id="${t.id}" class="text-xs text-ink-light hover:text-red-600">Delete</button>
-        `}
-      </div>
-    </div>
-  </div>`;
-}
-
-// ============ MODALS ============
-
-function renderModalRoot() {
-  const root = document.getElementById('modal-root');
-  if (!state.modal) { root.innerHTML = ''; return; }
-  let content = '';
-  if (state.modal === 'manual-quote') content = renderManualQuoteModal();
-  else if (state.modal === 'upload-quote') content = renderUploadQuoteModal();
-  else if (state.modal === 'review-parsed') content = renderReviewParsedModal();
-  else if (state.modal === 'new-trip') content = renderNewTripModal();
-  else if (state.modal === 'parsing') content = renderParsingModal();
-
-  root.innerHTML = `
-    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-enter" style="background: rgba(10, 30, 51, 0.6);" data-action="close-modal-backdrop">
-      <div class="modal-enter" onclick="event.stopPropagation()">${content}</div>
-    </div>`;
-}
-
-function renderManualQuoteModal() {
-  const tripId = state.modalData?.tripId;
-  return `
-  <div class="bg-white rounded-xl shadow-2xl w-full max-w-xl p-6 max-h-[90vh] overflow-y-auto">
-    <div class="flex items-start justify-between mb-5">
       <div>
-        <h3 class="font-display text-xl font-medium text-navy-deep tracking-tight">Add quote manually</h3>
-        <p class="text-xs text-ink-light mt-1">Enter the quote details from your operator conversation.</p>
+        <h4>Sitemap</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="ways-to-fly/index.html">Ways to Fly</a>
+            <ul class="site-footer__sub">
+              <li><a href="ways-to-fly/index.html#on-demand">On-Demand Charter</a></li>
+              <li><a href="ways-to-fly/index.html#jet-card">Jet Card Membership</a></li>
+              <li><a href="ways-to-fly/index.html#management">Aircraft Management</a></li>
+            </ul>
+          </li>
+          <li><a href="experience/index.html">Private Aviation Experience</a></li>
+          <li>
+            <a href="fleet/index.html">The Maxair Fleet</a>
+            <ul class="site-footer__sub">
+              <li><a href="fleet/phenom-300/index.html">Phenom 300</a></li>
+            </ul>
+          </li>
+          <li><a href="careers/index.html">Careers</a></li>
+        </ul>
       </div>
-      <button data-action="close-modal" class="text-ink-light hover:text-navy text-xl leading-none">×</button>
-    </div>
-    <form data-action="submit-manual-quote" data-trip-id="${tripId}" class="space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div><label class="block text-xs font-medium text-ink mb-1">Operator</label><input name="operator" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="ACE Air Charter"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">Aircraft</label><input name="aircraft" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="G450"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">Tail</label><input name="tail" required class="w-full px-3 py-2 text-sm border border-line rounded-lg font-mono" placeholder="N456AB"></div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div><label class="block text-xs font-medium text-ink mb-1">Departure time</label><input name="depTime" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="12:00"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">Arrival time</label><input name="arrTime" class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="14:45"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">Price (USD)</label><input name="price" type="number" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="42500"></div>
-      </div>
-      <div><label class="block text-xs font-medium text-ink mb-1">Notes (optional)</label><textarea name="notes" rows="2" class="w-full px-3 py-2 text-sm border border-line rounded-lg resize-none" placeholder="Repositioning from VNY, light cabin..."></textarea></div>
-      <div class="flex items-center justify-between pt-2">
-        <label class="flex items-center gap-2 text-xs text-ink"><input type="checkbox" name="approve" class="rounded border-line" checked>Make visible to client (approved)</label>
-        <div class="flex gap-2">
-          <button type="button" data-action="close-modal" class="px-3 py-2 text-xs font-medium text-ink border border-line rounded-lg hover:bg-cream">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs font-medium bg-navy text-cream rounded-lg hover:bg-navy-deep">Save quote</button>
-        </div>
-      </div>
-    </form>
-  </div>`;
-}
 
-function renderUploadQuoteModal() {
-  const tripId = state.modalData?.tripId;
-  return `
-  <div class="bg-white rounded-xl shadow-2xl w-full max-w-xl p-6">
-    <div class="flex items-start justify-between mb-5">
       <div>
-        <h3 class="font-display text-xl font-medium text-navy-deep tracking-tight">Upload quote file</h3>
-        <p class="text-xs text-ink-light mt-1">PDF, email forward (.eml/.txt), or screenshot. Claude will extract the quote details.</p>
+        <h4>Phone / Fax</h4>
+        <ul>
+          <li><a href="tel:+19207383020">(920) 738-3020</a></li>
+          <li><a href="tel:+18008331544">+1 (800) 833-1544</a></li>
+          <li>(920) 738-3026 &mdash; Fax</li>
+        </ul>
       </div>
-      <button data-action="close-modal" class="text-ink-light hover:text-navy text-xl leading-none">×</button>
-    </div>
-    <div class="border-2 border-dashed border-line rounded-xl p-10 text-center hover:border-navy/40 transition">
-      <div class="w-12 h-12 mx-auto rounded-full bg-cream-warm flex items-center justify-center mb-4">
-        <svg class="w-6 h-6 text-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 4v12m0-12l-4 4m4-4l4 4M4 20h16"/></svg>
-      </div>
-      <p class="text-sm font-medium text-navy-deep mb-1">Drop a file here</p>
-      <p class="text-xs text-ink-light mb-5">PDF · PNG · JPG · TXT · EML — up to 10MB</p>
-      <input type="file" id="quote-file-input" class="hidden" accept=".pdf,.png,.jpg,.jpeg,.txt,.eml">
-      <button onclick="document.getElementById('quote-file-input').click()" class="px-4 py-2 text-xs font-medium border border-line rounded-lg hover:bg-cream text-ink">Choose file</button>
-    </div>
-    <div class="mt-4 p-4 bg-cream-warm/40 border border-line rounded-lg">
-      <div class="flex items-start gap-3">
-        <div class="w-8 h-8 rounded-md bg-gold/20 flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
-        <div class="flex-1">
-          <p class="text-xs font-medium text-navy-deep mb-0.5">Try the demo flow</p>
-          <p class="text-[11px] text-ink-light mb-2">Skip the file picker and see what the AI review step looks like with sample parsed data.</p>
-          <button data-action="simulate-parse" data-trip-id="${tripId}" class="px-3 py-1.5 text-xs font-medium bg-gold text-navy-deep rounded-md hover:bg-gold-dark hover:text-cream transition">Simulate AI parse →</button>
-        </div>
-      </div>
-    </div>
-  </div>`;
-}
 
-function renderParsingModal() {
-  return `
-  <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-8 text-center">
-    <div class="spinner mx-auto mb-5"></div>
-    <h3 class="font-display text-lg font-medium text-navy-deep">Parsing quote</h3>
-    <p class="text-xs text-ink-light mt-1.5">Claude is extracting operator, aircraft, pricing, and timing…</p>
-  </div>`;
-}
-
-function renderReviewParsedModal() {
-  // Quote either exists in state (drafted) or comes from modalData (just-parsed sample)
-  const tripId = state.modalData?.tripId || state.currentTripId;
-  const t = tripById(tripId);
-  let q = state.modalData?.quote;
-  if (!q && state.modalData?.quoteId) q = t.quotes.find(x => x.id === state.modalData.quoteId);
-  if (!q) return '<div class="bg-white rounded-xl p-6">Quote not found.</div>';
-
-  const confidence = state.modalData?.confidence ?? 94;
-
-  return `
-  <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-    <div class="px-6 py-5 border-b border-line flex items-start justify-between">
       <div>
-        <div class="inline-flex items-center gap-2 px-2 py-0.5 bg-amber-50 border border-amber-200 rounded-full text-[10px] font-semibold text-amber-900 tracking-wider uppercase mb-2">Draft · not visible to client</div>
-        <h3 class="font-display text-xl font-medium text-navy-deep tracking-tight">Review parsed quote</h3>
-        <p class="text-xs text-ink-light mt-1">Confidence ${confidence}%. Verify each field before approving.</p>
-      </div>
-      <button data-action="close-modal" class="text-ink-light hover:text-navy text-xl leading-none">×</button>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-0 divide-x divide-line">
-      <div class="p-6 bg-cream-warm/20">
-        <div class="text-[10px] text-ink-light tracking-wider uppercase mb-3">Source file</div>
-        <div class="border border-line rounded-lg p-5 bg-white text-center">
-          <svg class="w-10 h-10 mx-auto text-gold-dark mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
-          <div class="text-sm font-medium text-navy-deep">ace-charter-quote.pdf</div>
-          <div class="text-[11px] text-ink-light mt-1">2 pages · 184 KB</div>
-          <button class="mt-3 text-xs text-navy hover:text-navy-deep underline-link">Open source file</button>
-        </div>
-        <div class="mt-4 text-[11px] text-ink-light leading-relaxed">
-          <span class="font-medium text-ink">What Claude saw:</span> A two-page quote from ACE Air Charter dated May 15, 2026, for trip MIA → DCA on May 17.
-        </div>
-      </div>
-      <div class="p-6">
-        <div class="text-[10px] text-ink-light tracking-wider uppercase mb-3">Parsed fields</div>
-        <form data-action="submit-parsed-review" data-trip-id="${tripId}" data-quote-id="${q.id || ''}" class="space-y-3">
-          <div><label class="block text-[11px] font-medium text-ink mb-1">Operator</label><input name="operator" value="${escapeHtml(q.operator)}" class="w-full px-3 py-2 text-sm border border-line rounded-lg"></div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-[11px] font-medium text-ink mb-1">Aircraft</label><input name="aircraft" value="${escapeHtml(q.aircraft)}" class="w-full px-3 py-2 text-sm border border-line rounded-lg"></div>
-            <div><label class="block text-[11px] font-medium text-ink mb-1">Tail</label><input name="tail" value="${escapeHtml(q.tail)}" class="w-full px-3 py-2 text-sm border border-line rounded-lg font-mono"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-[11px] font-medium text-ink mb-1">Dep / Arr time</label><input name="depTime" value="${escapeHtml(q.depTime)}" class="w-full px-3 py-2 text-sm border border-line rounded-lg"></div>
-            <div><label class="block text-[11px] font-medium text-ink mb-1">Price (USD)</label><input name="price" type="number" value="${q.price}" class="w-full px-3 py-2 text-sm border border-line rounded-lg"></div>
-          </div>
-          <div><label class="block text-[11px] font-medium text-ink mb-1">Notes</label><textarea name="notes" rows="2" class="w-full px-3 py-2 text-sm border border-line rounded-lg resize-none">${escapeHtml(q.notes||'')}</textarea></div>
-          <div class="flex items-center justify-between pt-3 border-t border-line-soft">
-            <button type="button" data-action="reject-parsed" data-quote-id="${q.id||''}" data-trip-id="${tripId}" class="text-xs text-red-700 hover:text-red-900 underline-link">Reject draft</button>
-            <button type="submit" class="px-4 py-2 text-xs font-semibold bg-emerald-700 text-white rounded-lg hover:bg-emerald-800 inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>Approve & publish</button>
-          </div>
-        </form>
+        <h4>Appleton Address</h4>
+        <ul>
+          <li>N251 Ares Drive<br>Appleton, WI 54914</li>
+          <li><a href="mailto:operations@maxaircharter.com">operations@maxaircharter.com</a></li>
+          <li><a href="contact/index.html">Request a quote</a></li>
+        </ul>
       </div>
     </div>
-  </div>`;
-}
 
-function renderNewTripModal() {
-  return `
-  <div class="bg-white rounded-xl shadow-2xl w-full max-w-xl p-6 max-h-[90vh] overflow-y-auto">
-    <div class="flex items-start justify-between mb-5">
-      <div>
-        <h3 class="font-display text-xl font-medium text-navy-deep tracking-tight">New AOG trip</h3>
-        <p class="text-xs text-ink-light mt-1">Log a new recovery for a client.</p>
-      </div>
-      <button data-action="close-modal" class="text-ink-light hover:text-navy text-xl leading-none">×</button>
+    <div class="site-footer__bottom">
+      <p>Maxair LLC &copy; <span data-year>2026</span></p>
+      <p>Charter service operated under FAR Part 135.</p>
     </div>
-    <form data-action="submit-new-trip" class="space-y-3">
-      <div><label class="block text-xs font-medium text-ink mb-1">Client</label>
-        <select name="clientId" required class="w-full px-3 py-2 text-sm border border-line rounded-lg bg-white">
-          ${state.clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} — ${escapeHtml(c.company)}</option>`).join('')}
-        </select>
-      </div>
-      <div class="grid grid-cols-3 gap-3">
-        <div><label class="block text-xs font-medium text-ink mb-1">From (IATA)</label><input name="from" required maxlength="4" class="w-full px-3 py-2 text-sm border border-line rounded-lg uppercase" placeholder="MIA"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">To (IATA)</label><input name="to" required maxlength="4" class="w-full px-3 py-2 text-sm border border-line rounded-lg uppercase" placeholder="TEB"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">Date</label><input name="date" type="date" required class="w-full px-3 py-2 text-sm border border-line rounded-lg"></div>
-      </div>
-      <div class="grid grid-cols-3 gap-3">
-        <div><label class="block text-xs font-medium text-ink mb-1">Time</label><input name="time" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="14:00"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">TZ</label><input name="tz" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="EDT"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">Original aircraft</label><input name="aircraft" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="Citation X"></div>
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div><label class="block text-xs font-medium text-ink mb-1">Original tail</label><input name="tail" required class="w-full px-3 py-2 text-sm border border-line rounded-lg font-mono" placeholder="N555AA"></div>
-        <div><label class="block text-xs font-medium text-ink mb-1">AOG reason</label><input name="reason" required class="w-full px-3 py-2 text-sm border border-line rounded-lg" placeholder="Mechanical hold"></div>
-      </div>
-      <div><label class="block text-xs font-medium text-ink mb-1">Notes (optional)</label><textarea name="notes" rows="2" class="w-full px-3 py-2 text-sm border border-line rounded-lg resize-none"></textarea></div>
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button type="button" data-action="close-modal" class="px-3 py-2 text-xs font-medium text-ink border border-line rounded-lg hover:bg-cream">Cancel</button>
-        <button type="submit" class="px-4 py-2 text-xs font-medium bg-navy text-cream rounded-lg hover:bg-navy-deep">Create trip</button>
-      </div>
-    </form>
-  </div>`;
-}
-
-// ============ ACTIONS ============
-
-function handleDemoLogin(role, clientId) {
-  if (role === 'client') {
-    state.currentUser = { role: 'client', clientId, name: clientById(clientId).name };
-    navigate('client-trips');
-  } else {
-    state.currentUser = { role: 'admin', name: 'BFS Admin' };
-    navigate('admin-trips');
-  }
-}
-
-function signOut() {
-  state.currentUser = null;
-  navigate('login');
-}
-
-function submitManualQuote(form, tripId) {
-  const data = Object.fromEntries(new FormData(form));
-  const trip = tripById(tripId);
-  if (!trip) return;
-  const newQuote = {
-    id: 'q' + Date.now(),
-    operator: data.operator, aircraft: data.aircraft, tail: data.tail.toUpperCase(),
-    depTime: data.depTime, arrTime: data.arrTime || '',
-    price: Number(data.price), notes: data.notes || '',
-    source: 'manual', state: data.approve ? 'approved' : 'draft',
-  };
-  trip.quotes.push(newQuote);
-  if (trip.status === 'sourcing' && newQuote.state === 'approved') trip.status = 'quotes-available';
-  closeModal();
-  saveState();
-  render();
-}
-
-function simulateParse(tripId) {
-  state.modal = 'parsing';
-  state.modalData = { tripId };
-  render();
-  setTimeout(() => {
-    const t = tripById(tripId);
-    const sampleQuote = {
-      operator: 'Sentient Jet',
-      aircraft: 'Citation Latitude',
-      tail: 'N733SJ',
-      depTime: '15:00',
-      arrTime: '17:30',
-      price: 31500,
-      notes: 'One-way, 2hr 30min flight time, no fuel stop required.',
-      source: 'parsed',
-      state: 'draft',
-    };
-    state.modal = 'review-parsed';
-    state.modalData = { tripId, quote: sampleQuote, confidence: 94 };
-    render();
-  }, 1800);
-}
-
-function submitParsedReview(form, tripId, quoteId) {
-  const data = Object.fromEntries(new FormData(form));
-  const t = tripById(tripId);
-  if (!t) return;
-  const newQuote = {
-    id: quoteId || 'q' + Date.now(),
-    operator: data.operator, aircraft: data.aircraft, tail: data.tail.toUpperCase(),
-    depTime: data.depTime, arrTime: '',
-    price: Number(data.price), notes: data.notes || '',
-    source: 'parsed', state: 'approved',
-  };
-  if (quoteId) {
-    const idx = t.quotes.findIndex(q => q.id === quoteId);
-    if (idx >= 0) t.quotes[idx] = newQuote;
-  } else {
-    t.quotes.push(newQuote);
-  }
-  if (t.status === 'sourcing') t.status = 'quotes-available';
-  closeModal();
-  saveState();
-  render();
-}
-
-function rejectParsed(tripId, quoteId) {
-  const t = tripById(tripId);
-  if (!t) return;
-  if (quoteId) {
-    t.quotes = t.quotes.filter(q => q.id !== quoteId);
-  }
-  closeModal();
-  saveState();
-  render();
-}
-
-function submitNewTrip(form) {
-  const data = Object.fromEntries(new FormData(form));
-  const newTrip = {
-    id: 't' + (1043 + state.trips.length),
-    clientId: data.clientId,
-    from: data.from.toUpperCase(),
-    to: data.to.toUpperCase(),
-    date: data.date,
-    time: data.time,
-    tz: data.tz.toUpperCase(),
-    aircraft: data.aircraft,
-    tail: data.tail.toUpperCase(),
-    reason: data.reason,
-    notes: data.notes || '',
-    status: 'sourcing',
-    createdAt: new Date().toISOString().split('T')[0],
-    quotes: [],
-  };
-  state.trips.unshift(newTrip);
-  closeModal();
-  saveState();
-  navigate('admin-trip-detail', { currentTripId: newTrip.id });
-}
-
-function deleteQuote(tripId, quoteId) {
-  if (!confirm('Delete this quote?')) return;
-  const t = tripById(tripId);
-  if (!t) return;
-  t.quotes = t.quotes.filter(q => q.id !== quoteId);
-  saveState();
-  render();
-}
-
-function changeStatus(newStatus) {
-  const t = tripById(state.currentTripId);
-  if (!t) return;
-  t.status = newStatus;
-  saveState();
-  render();
-}
-
-function filterStatus(s) {
-  state.filters.status = s;
-  saveState();
-  render();
-}
-
-function clientSelectQuote(quoteId) {
-  const t = tripById(state.currentTripId);
-  if (!t) return;
-  if (!confirm('Select this quote? BFS will be notified to confirm booking.')) return;
-  t.quotes.forEach(q => { q.selected = false; });
-  const q = t.quotes.find(q => q.id === quoteId);
-  if (q) q.selected = true;
-  t.status = 'recovered';
-  saveState();
-  render();
-}
-
-// ============ EVENT DELEGATION ============
-
-document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-action]');
-  if (!el) return;
-  const a = el.dataset.action;
-
-  if (a === 'reset-demo') { resetDemo(); return; }
-  if (a === 'demo-login') { handleDemoLogin(el.dataset.role, el.dataset.clientId); return; }
-  if (a === 'signout') { signOut(); return; }
-  if (a === 'navigate') {
-    const params = {};
-    if (el.dataset.tripId) params.currentTripId = el.dataset.tripId;
-    navigate(el.dataset.view, params);
-    return;
-  }
-  if (a === 'open-modal') {
-    openModal(el.dataset.modal, { tripId: el.dataset.tripId, quoteId: el.dataset.quoteId });
-    return;
-  }
-  if (a === 'close-modal') { closeModal(); return; }
-  if (a === 'close-modal-backdrop') { if (e.target === el) closeModal(); return; }
-  if (a === 'filter-status') { filterStatus(el.dataset.status); return; }
-  if (a === 'simulate-parse') { simulateParse(el.dataset.tripId); return; }
-  if (a === 'delete-quote') { deleteQuote(el.dataset.tripId, el.dataset.quoteId); return; }
-  if (a === 'reject-parsed') { rejectParsed(el.dataset.tripId, el.dataset.quoteId); return; }
-  if (a === 'client-select-quote') { clientSelectQuote(el.dataset.quoteId); return; }
-});
-
-document.addEventListener('submit', (e) => {
-  const form = e.target.closest('[data-action]');
-  if (!form) return;
-  e.preventDefault();
-  const a = form.dataset.action;
-  if (a === 'submit-manual-quote') { submitManualQuote(form, form.dataset.tripId); return; }
-  if (a === 'submit-parsed-review') { submitParsedReview(form, form.dataset.tripId, form.dataset.quoteId); return; }
-  if (a === 'submit-new-trip') { submitNewTrip(form); return; }
-});
-
-document.addEventListener('change', (e) => {
-  const el = e.target.closest('[data-action="change-status"]');
-  if (el) { changeStatus(el.value); }
-});
-
-// ============ MAIN RENDER ============
-
-function render() {
-  const app = document.getElementById('app');
-  const v = state.currentView;
-  let html = '';
-
-  // Auth gate
-  if (!state.currentUser && v !== 'login') { state.currentView = 'login'; }
-  if (state.currentUser && v === 'login') {
-    state.currentView = state.currentUser.role === 'admin' ? 'admin-trips' : 'client-trips';
-  }
-
-  switch (state.currentView) {
-    case 'login': html = renderLogin(); break;
-    case 'client-trips': html = renderClientTrips(); break;
-    case 'client-trip-detail': html = renderClientTripDetail(); break;
-    case 'admin-trips': html = renderAdminTrips(); break;
-    case 'admin-trip-detail': html = renderAdminTripDetail(); break;
-    default: html = renderLogin();
-  }
-  app.innerHTML = html;
-
-  // Update demo banner
-  const userLabel = document.getElementById('demo-current-user');
-  if (userLabel) {
-    if (state.currentUser) {
-      userLabel.textContent = state.currentUser.role === 'admin' ? 'Viewing as BFS Admin' : 'Viewing as ' + state.currentUser.name;
-    } else {
-      userLabel.textContent = '';
-    }
-  }
-
-  renderModalRoot();
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-render();
-</script>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
